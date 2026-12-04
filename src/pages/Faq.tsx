@@ -1,3 +1,4 @@
+
 import {
   useMemo,
   useState,
@@ -31,26 +32,26 @@ interface FaqItem {
 const CATEGORIES: Category[] = [
   {
     id: "general",
-    label: "General Questions",
+    label: "Coin Control Basics",
     icon: <IconBulb />,
   },
 
   {
-    id: "payment",
-    label: "Transaction & Fees",
+    id: "utxo",
+    label: "UTXO Management",
     icon: <IconCard />,
   },
 
   {
-    id: "security",
-    label: "Safety & Security",
-    icon: <IconShieldLock />,
+    id: "transaction",
+    label: "Transactions & Fees",
+    icon: <IconRocket />,
   },
 
   {
-    id: "account",
-    label: "Account & Updates",
-    icon: <IconRocket />,
+    id: "privacy",
+    label: "Privacy & Security",
+    icon: <IconShieldLock />,
   },
 ];
 
@@ -62,134 +63,130 @@ const CATEGORIES: Category[] = [
 const FAQS: FaqItem[] = [
 
   /* ==========================================================
-     GENERAL QUESTIONS
+     COIN CONTROL BASICS
   ========================================================== */
 
   {
     category: "general",
 
-    q: "What is a Web3 wallet?",
+    q: "What is Advanced Coin Control?",
 
     a:
-      "A Web3 wallet is a digital wallet that helps you manage supported crypto assets, interact with blockchain networks, and connect to decentralized applications (dApps). CoinStep brings these Web3 wallet tools together in one simple experience.",
+      "Advanced Coin Control gives users greater visibility and choice over the individual Bitcoin coins, known as UTXOs, used to fund a transaction. It helps users make more informed decisions about which coins to spend.",
   },
 
   {
     category: "general",
 
-    q: "How does the CoinStep Web3 wallet work?",
+    q: "What does coin selection mean?",
 
     a:
-      "CoinStep helps users manage supported digital assets, check balances, send and receive crypto, view transaction activity, and connect to supported decentralized applications from one Web3 wallet experience.",
+      "Coin selection is the process of choosing which available UTXOs will be used as inputs for a Bitcoin transaction. The selection can affect transaction size, network fees, and privacy.",
   },
 
   {
     category: "general",
 
-    q: "Which blockchain networks does CoinStep support?",
+    q: "Why is coin control important?",
 
     a:
-      "CoinStep is designed to support multi-chain Web3 experiences. Available blockchain networks and digital assets depend on the networks currently supported by the CoinStep wallet.",
+      "Coin control provides more visibility into how your Bitcoin is being spent. Instead of treating your balance as a single amount, it helps you understand and make deliberate choices about the individual UTXOs used in a transaction.",
   },
 
 
   /* ==========================================================
-     TRANSACTION & FEES
+     UTXO MANAGEMENT
   ========================================================== */
 
   {
-    category: "payment",
+    category: "utxo",
 
-    q: "Are blockchain transactions reversible?",
+    q: "What is a UTXO?",
 
     a:
-      "Most confirmed blockchain transactions cannot be reversed. Before sending crypto, always verify the recipient wallet address, blockchain network, transaction amount, and other transaction details.",
+      "UTXO stands for Unspent Transaction Output. It represents a specific amount of Bitcoin that has not yet been spent and can be used as an input in a future transaction.",
   },
 
   {
-    category: "payment",
+    category: "utxo",
 
-    q:
-      "What network fees apply when sending crypto with CoinStep?",
+    q: "Why does my Bitcoin balance contain multiple UTXOs?",
 
     a:
-      "Crypto transactions may require blockchain network fees, sometimes called gas fees. These fees are determined by the blockchain network and can change depending on network activity, transaction type, and current network conditions.",
+      "Your Bitcoin may arrive through multiple transactions. Each received output can remain separately spendable as a UTXO, so your total balance may consist of several individual outputs.",
   },
 
   {
-    category: "payment",
+    category: "utxo",
 
-    q:
-      "Why is my crypto transaction pending or failed?",
+    q: "How do selected UTXOs affect a Bitcoin transaction?",
 
     a:
-      "A crypto transaction may remain pending or fail because of blockchain network congestion, insufficient network fees, an incorrect network selection, or other network conditions. Review the transaction status and details before attempting another transfer.",
+      "The selected UTXOs become the transaction inputs. Their combined value must cover the payment amount and transaction fee. Your selection can also affect transaction size and whether a change output is created.",
   },
 
 
   /* ==========================================================
-     SAFETY & SECURITY
+     TRANSACTIONS & FEES
   ========================================================== */
 
   {
-    category: "security",
+    category: "transaction",
 
-    q: "What is a recovery phrase?",
+    q: "How do transaction inputs affect Bitcoin fees?",
 
     a:
-      "A recovery phrase is a sequence of words that can be used to restore access to a crypto wallet. Your recovery phrase should always be stored securely, kept private, and never shared with anyone.",
+      "Each selected input contributes data to a Bitcoin transaction. Transactions with more or larger inputs can require more block space, which may increase the network fee.",
   },
 
   {
-    category: "security",
+    category: "transaction",
 
-    q:
-      "Can CoinStep support my recovery phrase?",
+    q: "What is a change output?",
 
     a:
-      "No. Your recovery phrase should remain private and under your control at all times. Never share it with anyone claiming to be from CoinStep Support, or with any website, message, application, or service that asks for it.",
+      "When the selected UTXOs contain more Bitcoin than the payment and transaction fee require, the remaining amount may be returned to your wallet as a change output.",
   },
 
   {
-    category: "security",
+    category: "transaction",
 
-    q: "How can I protect my crypto wallet?",
+    q: "Why should I review a transaction before confirming it?",
 
     a:
-      "Protect your crypto wallet by securing your recovery phrase, using trusted devices, avoiding suspicious links and phishing websites, verifying wallet addresses, and carefully reviewing every blockchain transaction before approval.",
+      "Reviewing a transaction helps you check the recipient address, payment amount, selected inputs, estimated network fee, and any change output before approving the transaction.",
   },
 
 
   /* ==========================================================
-     ACCOUNT & UPDATES
+     PRIVACY & SECURITY
   ========================================================== */
 
   {
-    category: "account",
+    category: "privacy",
 
-    q: "How do I connect CoinStep to a Defi?",
+    q: "Can coin selection affect my Bitcoin privacy?",
 
     a:
-      "Open a supported decentralized application, choose its wallet connection option, and select CoinStep when available. Always verify that you are using a trusted dApp before approving a wallet connection or blockchain transaction.",
+      "Yes. Combining UTXOs from different sources in one transaction can create links between those outputs on the public blockchain. Careful coin selection can help users make more informed privacy decisions.",
   },
 
   {
-    category: "account",
+    category: "privacy",
 
-    q: "How do I safely update my CoinStep wallet?",
+    q: "Should I combine all my UTXOs into one transaction?",
 
     a:
-      "Use only official CoinStep sources when installing wallet updates. Never enter or share your recovery phrase because of an update request, unexpected message, website, link, or pop-up.",
+      "Not necessarily. Combining UTXOs may simplify your wallet's output structure, but it can also affect transaction fees and privacy. Consider the purpose of the transaction before combining individual outputs.",
   },
 
   {
-    category: "account",
+    category: "privacy",
 
-    q:
-      "Can I use my CoinStep wallet on multiple devices?",
+    q: "What should I check before approving a coin-controlled transaction?",
 
     a:
-      "Open the supported DeFi application, choose the wallet connection option, and select CoinStep if it is available. Before connecting, make sure you are using the official and trusted dApp. Always review the permissions and transaction details carefully before approving anything.",
+      "Review the recipient address, payment amount, selected UTXOs, total input value, estimated transaction fee, and change output. Make sure the transaction details match your intention before confirming.",
   },
 ];
 
@@ -205,14 +202,14 @@ export function Faq() {
   */
 
   const [activeCategory, setActiveCategory] =
-    useState<string>("security");
+    useState<string>("general");
 
 
   /*
     null = no FAQ answer is open.
 
-    This is important because when the page loads
-    all FAQ answers will be closed.
+    All FAQ answers will be closed when
+    the page initially loads.
   */
 
   const [openQuestion, setOpenQuestion] =
@@ -276,8 +273,7 @@ export function Faq() {
       /*
         Otherwise open clicked question.
 
-        Because we only store one question here,
-        only one FAQ can be open at one time.
+        Only one FAQ can be open at a time.
       */
 
       return question;
@@ -313,11 +309,10 @@ export function Faq() {
 
             <p className="faq-hero-copy">
 
-              Browse answers by topic below,
-              or open a question directly.
-              Can&apos;t find what you need?
-              Send us a message and we&apos;ll
-              get back to you.
+              Find clear answers about Bitcoin UTXOs,
+              coin selection, transaction inputs,
+              fees, and privacy. Explore the essentials
+              of making more informed coin-control decisions.
 
             </p>
 
@@ -576,8 +571,6 @@ export function Faq() {
 
                   {/* =======================================
                       FAQ ANSWER
-
-                      It appears only when isOpen = true.
                   ======================================= */}
 
                   {isOpen && (

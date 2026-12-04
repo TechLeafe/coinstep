@@ -39,7 +39,7 @@ export function Navbar() {
   // Prevent page scrolling when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
-
+ 
     return () => {
       document.body.style.overflow = ''
     }
@@ -101,12 +101,13 @@ export function Navbar() {
           </button>
 
           {/* GET COINSTEP */}
-          <LinkButton
-            href="#download"
-            size="sm"
-          >
-            Get Coinstep
-          </LinkButton>
+<LinkButton
+  href="/downloads/coinstep-wallet.apk"
+  download="CoinStep-Wallet.apk"
+  size="sm"
+>
+  Get Coinstep
+</LinkButton>
 
         </div>
 
@@ -162,7 +163,7 @@ export function Navbar() {
             <span>{link.label}</span>
 
             <svg
-              className="mobile-nav-arrow"
+              className="mobile-nav-arrow" 
               viewBox="0 0 24 24"
               width="20"
               height="20"

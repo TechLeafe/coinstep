@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 
 import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
@@ -41,48 +42,49 @@ const BUILD_FEATURES: Feature[] = [
   {
     icon: <AccountBalanceWalletOutlinedIcon />,
     visual: "wallet",
-    title: "Wallet Integration",
+    title: "UTXO Visibility",
     description:
-      "Integrate CoinStep into your DApp and give users seamless access to  their digital assets.",
+      "Understand individual unspent transaction outputs, their values, and their availability when preparing Bitcoin transactions.",
   },
 
   {
     icon: <CodeOutlinedIcon />,
     visual: "developer",
-    title: "Developer APIs",
+    title: "Manual Coin Selection",
     description:
-      "Explore developer interfaces designed to simplify blockchain-powered application development.",
+      "Build experiences that give users greater visibility and control when choosing which UTXOs to use as Bitcoin transaction inputs.",
   },
 
   {
     icon: <HubOutlinedIcon />,
     visual: "network",
-    title: "Multi-Chain Support",
+    title: "Transaction Input Management",
     description:
-      "Connect your applications across supported blockchain networks through one unified experience.",
+      "Understand how selected UTXOs contribute to transaction inputs, total input value, and the overall transaction structure.",
   },
 
   {
     icon: <VerifiedUserOutlinedIcon />,
     visual: "security",
-    title: "Secure Transactions",
+    title: "Fee Awareness",
     description:
-      "Give users clear transaction details and confirmation flows before they approve blockchain actions.",
+      "Explore how transaction size, selected inputs, and fee rates influence the network fees associated with Bitcoin transactions.",
   },
+
   {
     icon: <DevicesOutlinedIcon />,
     visual: "mobile",
-    title: "Mobile & Web",
+    title: "Transaction Review",
     description:
-      "Deliver consistent Web3 experiences across mobile, desktop, and web applications.",
+      "Present transaction inputs, payment amounts, estimated fees, and change outputs clearly before users approve a transaction.",
   },
 
   {
     icon: <ExtensionOutlinedIcon />,
     visual: "dapp",
-    title: "dApp Integration",
+    title: "Coin Control Integration",
     description:
-      "Connect CoinStep with decentralized applications and Web3 services through flexible integration tools.",
+      "Develop Bitcoin application experiences around UTXO visibility, deliberate coin selection, and transaction-level decision-making.",
   },
 ];
 
@@ -94,26 +96,26 @@ const BUILD_FEATURES: Feature[] = [
 const TRUST_ITEMS = [
   {
     icon: <GroupsOutlinedIcon />,
-    title: "Built for",
-    text: "Web3 developers",
+    title: "Designed for",
+    text: "Bitcoin developers",
   },
 
   {
     icon: <CloudQueueOutlinedIcon />,
-    title: "Flexible",
-    text: "integration tools",
+    title: "Focused on",
+    text: "UTXO management",
   },
 
   {
     icon: <BoltOutlinedIcon />,
-    title: "Clear",
-    text: "transaction experiences",
+    title: "Built around",
+    text: "coin selection",
   },
 
   {
     icon: <HubOutlinedIcon />,
-    title: "Multi-Chain",
-    text: "network support",
+    title: "Centered on",
+    text: "transaction control",
   },
 ];
 
@@ -123,16 +125,16 @@ const TRUST_ITEMS = [
 ========================================================= */
 
 const ASSETS = [
-  ["Ξ", "Ethereum", "ETH", "2.45"],
-  ["₿", "Bitcoin", "BTC", "0.18"],
-  ["S", "Solana", "SOL", "12.54"],
+  ["₿", "Available UTXO", "BTC", "0.18"],
+  ["₿", "Selected UTXO", "BTC", "0.12"],
+  ["₿", "Unselected UTXO", "BTC", "0.06"],
 ] as const;
 
 
 const SDK_ITEMS = [
-  "REST API",
-  "Webhooks",
-  "Developer Docs",
+  "UTXO Visibility",
+  "Coin Selection",
+  "Transaction Review",
 ];
 
 
@@ -252,11 +254,11 @@ const VISUALS: Record<VisualType, ReactNode> = {
       </span>
 
       <span className="network-node node-top">
-        Ξ
+        ₿
       </span>
 
       <span className="network-node node-left">
-        ₿
+        U
       </span>
 
       <span className="network-node node-right">
@@ -322,11 +324,11 @@ const VISUALS: Record<VisualType, ReactNode> = {
           <CodeOutlinedIcon />
 
           <strong>
-            CoinStep Web3
+            CoinStep Coin Control
           </strong>
 
           <small>
-            Connected
+            Transaction overview
           </small>
 
         </div>
@@ -341,7 +343,7 @@ const VISUALS: Record<VisualType, ReactNode> = {
         <div className="mobile-screen">
 
           <span className="screen-balance">
-            $12,458
+            3 UTXOs
           </span>
 
           <div className="screen-chart">
@@ -358,7 +360,7 @@ const VISUALS: Record<VisualType, ReactNode> = {
           </div>
 
           <div className="screen-button">
-            Connected
+            Review Inputs
           </div>
 
         </div>
@@ -515,19 +517,19 @@ function BlockchainVisual() {
         </div>
 
         <strong>
-          Build
+          Select coins
         </strong>
 
         <span>
-          Integrate
+          Review inputs
         </span>
 
         <span>
-          Scale
+          Check fees
         </span>
 
         <small>
-          ● API Connected
+          ● Coin selection
         </small>
 
       </div>
@@ -554,7 +556,7 @@ function BlockchainVisual() {
             </b>
 
             <small>
-              ● LIVE
+              ● COIN CONTROL
             </small>
 
           </div>
@@ -563,15 +565,15 @@ function BlockchainVisual() {
           <div className="phone-balance">
 
             <small>
-              TOTAL BALANCE
+              UTXO OVERVIEW
             </small>
 
             <strong>
-              $12,458.32
+              3 Available
             </strong>
 
             <em>
-              ↑ 8.42%
+              Select your inputs
             </em>
 
           </div>
@@ -582,11 +584,11 @@ function BlockchainVisual() {
             <div className="chart-title">
 
               <span>
-                Portfolio
+                Coin Selection
               </span>
 
               <span>
-                24H
+                INPUTS
               </span>
 
             </div>
@@ -740,11 +742,11 @@ function BlockchainVisual() {
           <HubOutlinedIcon />
 
           <strong>
-            Wallet SDK
+            Coin Control
           </strong>
 
           <small>
-            LIVE
+            UTXO
           </small>
 
         </div>
@@ -782,13 +784,13 @@ function BlockchainVisual() {
           </strong>
 
           <small>
-            Confirmed
+            Review transaction details
           </small>
 
         </div>
 
         <b>
-          +0.42 ETH
+          2 inputs selected
         </b>
 
       </div>
@@ -803,7 +805,7 @@ function BlockchainVisual() {
         </span>
 
         <strong>
-          CoinStep WEB3
+          CoinStep COIN CONTROL
         </strong>
 
       </div>
@@ -830,7 +832,7 @@ export function Build() {
         <div className="build-hero-content">
 
           <h1>
-            Build Web3 Experiences{" "}
+            Build Advanced Coin Control{" "}
             <span>
               with CoinStep
             </span>
@@ -838,7 +840,9 @@ export function Build() {
 
 
           <p className="build-description">
-            Build connected Web3 experiences with CoinStep’s wallet integration, developer tools, and multi-chain capabilities.
+            Build Bitcoin applications with greater control over
+            UTXOs, coin selection, transaction inputs, and fee-aware
+            spending decisions through CoinStep.
           </p>
 
 
@@ -893,17 +897,19 @@ export function Build() {
         <div className="developer-heading">
 
           <span className="build-eyebrow">
-            DEVELOPER TOOLS FOR A MODERN WEB3
+            ADVANCED COIN CONTROL
           </span>
 
 
           <h2>
-            Everything You Need to Build
+            Everything You Need to Build with Coin Control
           </h2>
 
 
           <p>
-            Flexible tools and integration options designed to help developers build clear, reliable Web3 experiences
+            Explore the core concepts behind Bitcoin UTXO management,
+            deliberate coin selection, transaction input control,
+            and fee-aware transaction preparation.
           </p>
 
         </div>

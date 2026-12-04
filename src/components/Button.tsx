@@ -28,7 +28,7 @@ export function Button({ variant = 'primary', size = 'md', children, className, 
     </button>
   )
 }
-
+ 
 type LinkButtonProps = SharedProps & AnchorHTMLAttributes<HTMLAnchorElement>
 
 export function LinkButton({ variant = 'primary', size = 'md', children, className, ...rest }: LinkButtonProps) {

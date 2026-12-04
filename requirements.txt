@@ -1,0 +1,35 @@
+# Coinstep backend (Backend/). Python 3.12 (same as local development).
+# Install on the server:  pip install -r requirements.txt
+
+# --- Web API ---
+fastapi==0.162.0
+pydantic==2.14.2
+# WSGI bridge for cPanel / Passenger (see passenger_wsgi.py)
+a2wsgi==1.10.10
+# Runs the per-network worker processes (Backend/api/worker.py), so it is
+# needed on the server too, not only for local development.
+uvicorn==0.54.0
+
+# --- Config / HTTP ---
+python-dotenv==1.2.4
+requests==2.34.2
+# Gateway -> worker proxy (Backend/api/network_gateway.py)
+httpx==0.28.1
+
+# --- Electrum (wallets, signing, network) ---
+# Same commit as the local E:\electrum checkout (4.8.3-6-gaf9a710eb).
+# Pulls in its own deps (aiorpcX, aiohttp, aiohttp_socks, dnspython, qrcode, ...).
+# Needs `git` on the server.
+Electrum @ git+https://github.com/spesmilo/electrum.git@af9a710eb69cad719b4daf7cf5c659bd8a8664a9
+
+# electrum-ecc is published only as a source package. On Linux, pip compiles
+# the bundled libsecp256k1, which needs: gcc, make, autoconf, automake, libtool.
+electrum-ecc==0.0.8
+electrum-aionostr==0.1.0
+# Taproot (BIP86) wallet: address, sync, Schnorr signing, broadcast
+bdkpython==3.1.1
+# dnspython[DNSSEC] extra used by Electrum (not listed in its requirements)
+cryptography==50.0.2
+
+# Not needed: bip_utils is only imported by Backend/blockchain/bitcoin/
+# address_generator.py and key_derivation.py, which the API never loads.

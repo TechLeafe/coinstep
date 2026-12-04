@@ -1,172 +1,237 @@
+import { Link } from "react-router-dom";
 import "./Developer.css";
 
 const apiFeatures = [
   {
-    title: "Wallet API",
+    title: "Wallet Management APIs",
     description:
-      "Create wallet experiences, retrieve balances, and manage wallet-related data using CoinStep APIs.",
+      "Create new Bitcoin wallets, restore existing wallets, and manage encrypted wallet information securely.",
+    endpoints: "POST /wallet/create · POST /wallet/restore",
   },
   {
-    title: "Transaction API",
+    title: "Wallet Details & Security APIs",
     description:
-      "Send, receive, and track blockchain transactions through a simple API integration.",
+      "Retrieve wallet details, reveal seed phrases after passcode verification, and manage receiving addresses.",
+    endpoints:
+      "POST /wallet/details · POST /wallet/seed/reveal · POST /wallet/addresses",
   },
   {
-    title: "Token & Asset API",
+    title: "Transaction APIs",
     description:
-      "Access token information, balances, supported networks, and digital asset data.",
+      "Retrieve wallet transaction history, view complete transaction details, and send Bitcoin payments.",
+    endpoints: "GET /wallet/transactions · POST /wallet/send",
   },
   {
-    title: "Web3 Connection API",
+    title: "Blockchain Explorer APIs",
     description:
-      "Connect applications with supported Web3 services through one developer-friendly integration.",
+      "Retrieve blockchain address balances, transaction totals, and detailed transaction information.",
+    endpoints:
+      "POST /explorer/address · POST /explorer/transaction",
   },
 ];
 
 const Developer = () => {
   return (
     <main className="developer-page">
-      {/* HERO */}
-      <section className="developer-hero container">
-        <div className="developer-hero-content">
-          <p className="developer-eyebrow">
-            COINSTEP FOR DEVELOPERS
-          </p>
+      {/* HERO SECTION */}
+      <section className="developer-hero">
+        <div className="developer-container developer-hero-grid">
+          <div className="developer-hero-content">
+            <p className="developer-eyebrow">
+              COINSTEP FOR DEVELOPERS
+            </p>
 
-          <h1>
-            Build Web3 Applications
-            <span> with CoinStep APIs.</span>
-          </h1>
+            <h1>
+              Build Bitcoin Applications
+              <span> with CoinStep APIs.</span>
+            </h1>
 
-          <p className="developer-description">
-            Integrate wallet functionality, blockchain transactions,
-            digital assets, and Web3 connectivity into your web and
-            mobile applications using CoinStep developer APIs.
-          </p>
+            <p className="developer-description">
+              Integrate Bitcoin wallet creation, wallet restoration,
+              address management, blockchain transactions, and
+              explorer functionality into your applications using
+              CoinStep backend APIs.
+            </p>
 
-          <div className="developer-actions">
-            <a
-              href="#developer-api"
-              className="developer-primary-btn"
-            >
-              Explore APIs
-            </a>
+            <div className="developer-actions">
+              <Link
+                to="/api-docs"
+                className="developer-primary-btn"
+              >
+                Explore APIs
+              </Link>
 
-            <a
-              href="#developer-example"
-              className="developer-secondary-btn"
-            >
-              View Example
-            </a>
-          </div>
-        </div>
-
-        <div className="developer-code-card">
-          <div className="developer-code-top">
-            <span />
-            <span />
-            <span />
+              <a
+                href="#developer-example"
+                className="developer-secondary-btn"
+              >
+                View Example
+              </a>
+            </div>
           </div>
 
-          <pre>
-            <code>{`const response = await fetch(
-  "https://api.CoinStep.in/v1/wallet/balance",
+          <div className="developer-code-card">
+            <div
+              className="developer-code-top"
+              aria-hidden="true"
+            >
+              <span />
+              <span />
+              <span />
+            </div>
+
+            <pre>
+              <code>{`const response = await fetch(
+  "/wallet/create",
   {
+    method: "POST",
     headers: {
-      Authorization: "Bearer YOUR_API_KEY"
-    }
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      wallet_name: "Wallet_1",
+      seed: "<YOUR_SEED_PHRASE>",
+      password: "<YOUR_PASSWORD>",
+      network: "testnet",
+      seed_extension: null
+    })
   }
 );
 
 const data = await response.json();
 
 console.log(data);`}</code>
-          </pre>
+            </pre>
+          </div>
         </div>
       </section>
 
-      {/* API FEATURES */}
+      {/* API FEATURES SECTION */}
       <section
-        className="developer-api-section container"
+        className="developer-api-section"
         id="developer-api"
       >
-        <div className="developer-section-heading">
-          <p>WEB3 DEVELOPER APIS</p>
+        <div className="developer-container">
+          <div className="developer-section-heading">
+            <p className="developer-eyebrow">
+              COINSTEP BACKEND APIS
+            </p>
 
-          <h2>
-            Everything You Need to
-            <span> Build with Web3</span>
-          </h2>
+            <h2>
+              Everything You Need to
+              <span> Build with CoinStep</span>
+            </h2>
 
-          <p>
-            Use CoinStep APIs to integrate wallet services,
-            blockchain transactions, digital assets, and Web3
-            functionality into modern applications.
-          </p>
-        </div>
+            <p>
+              Explore CoinStep backend endpoints for wallet
+              management, security, Bitcoin transactions,
+              and blockchain explorer services.
+            </p>
+          </div>
 
-        <div className="developer-api-grid">
-          {apiFeatures.map((feature) => (
-            <article
-              className="developer-api-card"
-              key={feature.title}
+          <div className="developer-api-grid">
+            {apiFeatures.map((feature) => (
+              <article
+                className="developer-api-card"
+                key={feature.title}
+              >
+                <div
+                  className="developer-api-icon"
+                  aria-hidden="true"
+                >
+                  {"</>"}
+                </div>
+
+                <h3>{feature.title}</h3>
+
+                <p>{feature.description}</p>
+
+                <small className="developer-api-endpoints">
+                  {feature.endpoints}
+                </small>
+
+                <Link
+                  to="/api-docs"
+                  className="developer-api-link"
+                >
+                  View API
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="developer-docs-action">
+            <Link
+              to="/api-docs"
+              className="developer-primary-btn"
             >
-              <div className="developer-api-icon">
-                {"</>"}
-              </div>
-
-              <h3>{feature.title}</h3>
-
-              <p>{feature.description}</p>
-
-              <button type="button">
-                View API
-                <span>→</span>
-              </button>
-            </article>
-          ))}
+              Explore All API Endpoints
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* SAMPLE */}
+      {/* API EXAMPLE SECTION */}
       <section
-        className="developer-example-section container"
+        className="developer-example-section"
         id="developer-example"
       >
-        <div className="developer-example-copy">
-          <p className="developer-eyebrow">
-            SIMPLE API INTEGRATION
-          </p>
+        <div className="developer-container developer-example-grid">
+          <div className="developer-example-copy">
+            <p className="developer-eyebrow">
+              SIMPLE API INTEGRATION
+            </p>
 
-          <h2>
-            Integrate CoinStep
-            <span> Into Your Application.</span>
-          </h2>
+            <h2>
+              Integrate CoinStep
+              <span> Into Your Application.</span>
+            </h2>
 
-          <p>
-            Connect your web or mobile application to CoinStep
-            using simple developer-friendly APIs designed for
-            modern Web3 products.
-          </p>
-        </div>
+            <p>
+              Create and manage Bitcoin wallets using
+              CoinStep backend APIs. Send requests,
+              process responses, and integrate wallet
+              functionality into your applications.
+            </p>
 
-        <div className="developer-example-code">
-          <div className="developer-code-top">
-            <span />
-            <span />
-            <span />
+            <Link
+              to="/api-docs"
+              className="developer-primary-btn"
+            >
+              Read API Documentation
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          <pre>
-            <code>{`POST /v1/transactions
+          <div className="developer-example-code">
+            <div
+              className="developer-code-top"
+              aria-hidden="true"
+            >
+              <span />
+              <span />
+              <span />
+            </div>
+
+            <pre>
+              <code>{`POST /wallet/send
 
 {
-  "network": "ethereum",
-  "to": "0x...",
-  "amount": "0.25",
-  "asset": "ETH"
+  "wallet_name": "Wallet_1",
+  "password": "<YOUR_PASSWORD>",
+  "receiver_address": "tb1q...",
+  "amount": 0.0005,
+  "network": "testnet",
+  "fee_rate_sat_vb": 6.5,
+  "rbf": true,
+  "send_max": false,
+  "max_fee_satoshi": 917,
+  "seed_type": null
 }`}</code>
-          </pre>
+            </pre>
+          </div>
         </div>
       </section>
     </main>

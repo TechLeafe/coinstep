@@ -19,6 +19,7 @@ import { Features } from "./pages/Features";
 import { Build } from "./pages/Build";
 // import { Support } from "./pages/Support";
 import Developer from "./pages/Developer";
+import ApiDocumentation from "./pages/ApiDocumentation/ApiDocumentation";
 import { About } from "./pages/About";
 import { Faq } from "./pages/Faq";
 import { Platform } from "./pages/Platform";
@@ -44,13 +45,12 @@ export default function App() {
 
       <main>
         <Routes>
-          {/* PLATFORM - Opens directly at homepage */}
+          {/* PLATFORM */}
           <Route
             path="/"
             element={<Platform />}
           />
 
-          {/* PLATFORM */}
           <Route
             path="/platform"
             element={<Platform />}
@@ -68,18 +68,16 @@ export default function App() {
             element={<Build />}
           />
 
-          {/* SUPPORT REMOVED */}
-          {/*
-          <Route
-            path="/support"
-            element={<Support />}
-          />
-          */}
-
           {/* DEVELOPER */}
           <Route
             path="/developer"
             element={<Developer />}
+          />
+
+          {/* API DOCUMENTATION */}
+          <Route
+            path="/api-docs"
+            element={<ApiDocumentation />}
           />
 
           {/* FAQ */}
