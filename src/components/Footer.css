@@ -285,3 +285,327 @@
   }
 
 }
+
+/* ============================================================
+   DONATE LINK
+============================================================ */
+
+.footer-donate-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+
+/* ============================================================
+   DONATION POPUP OVERLAY
+============================================================ */
+
+.donate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+
+/* ============================================================
+   DONATION MODAL
+============================================================ */
+
+.donate-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 430px;
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 35px 28px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+
+  background: var(--color-bg);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+  text-align: center;
+
+  animation: donatePopup 0.25s ease;
+}
+
+
+@keyframes donatePopup {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+.donate-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--color-ink-faint);
+
+  font-size: 28px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.donate-close:hover {
+  background: var(--color-border);
+}
+
+
+/* ============================================================
+   BITCOIN ICON
+============================================================ */
+
+.donate-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 16px;
+
+  border-radius: 50%;
+
+  background: #f7931a;
+  color: #fff;
+
+  font-size: 30px;
+  font-weight: 700;
+}
+
+
+/* ============================================================
+   DONATION CONTENT
+============================================================ */
+
+.donate-modal h2 {
+  margin: 0 0 10px;
+
+  color: var(--color-ink);
+
+  font-size: 25px;
+  font-weight: 700;
+}
+
+
+.donate-description {
+  max-width: 330px;
+
+  margin: 0 auto 22px;
+
+  color: var(--color-ink-faint);
+
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   QR CODE
+============================================================ */
+
+.donate-qr-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 190px;
+  height: 190px;
+
+  margin: 0 auto 20px;
+
+  padding: 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background: #fff;
+}
+
+
+.donate-qr {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ============================================================
+   NETWORK LABEL
+============================================================ */
+
+.donate-network {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  padding: 7px 12px;
+
+  border-radius: 30px;
+
+  background: rgba(247, 147, 26, 0.12);
+
+  color: #d77b0b;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* ============================================================
+   WALLET ADDRESS
+============================================================ */
+
+.donate-address-label {
+  margin: 0 0 9px;
+
+  color: var(--color-ink);
+
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+
+.donate-address-box {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  width: 100%;
+
+  padding: 8px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  background: var(--color-bg);
+}
+
+
+.donate-address {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-ink-faint);
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  text-align: left;
+}
+
+
+.donate-copy-button {
+  flex-shrink: 0;
+
+  padding: 9px 13px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: var(--color-accent);
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: opacity 0.2s ease;
+}
+
+
+.donate-copy-button:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+
+.donate-copy-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   DONATION NOTE
+============================================================ */
+
+.donate-note {
+  margin: 17px 0 0;
+
+  color: var(--color-ink-faint);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+  .donate-modal {
+    padding: 32px 18px;
+  }
+
+  .donate-modal h2 {
+    font-size: 22px;
+  }
+
+  .donate-qr-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+}

@@ -17,12 +17,12 @@ import Chatbot from "./components/chatbot/chatbot";
 
 import { Features } from "./pages/Features";
 import { Build } from "./pages/Build";
-// import { Support } from "./pages/Support";
 import Developer from "./pages/Developer";
 import ApiDocumentation from "./pages/ApiDocumentation/ApiDocumentation";
 import { About } from "./pages/About";
 import { Faq } from "./pages/Faq";
 import { Platform } from "./pages/Platform";
+import { Donate } from "./pages/Donate";
 
 export default function App() {
   const location = useLocation();
@@ -91,6 +91,13 @@ export default function App() {
             path="/about"
             element={<About />}
           />
+
+          {/* DONATE */}
+          <Route
+            path="/donate"
+            element={<Donate />}
+          />
+
         </Routes>
       </main>
 

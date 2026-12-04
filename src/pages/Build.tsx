@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 
 import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
@@ -44,7 +43,7 @@ const BUILD_FEATURES: Feature[] = [
     visual: "wallet",
     title: "UTXO Visibility",
     description:
-      "Understand individual unspent transaction outputs, their values, and their availability when preparing Bitcoin transactions.",
+      "Help users understand individual unspent transaction outputs, their values, and which coins are available for a Bitcoin transaction.",
   },
 
   {
@@ -52,7 +51,7 @@ const BUILD_FEATURES: Feature[] = [
     visual: "developer",
     title: "Manual Coin Selection",
     description:
-      "Build experiences that give users greater visibility and control when choosing which UTXOs to use as Bitcoin transaction inputs.",
+      "Give users greater control over choosing which available UTXOs they want to use when preparing a Bitcoin transaction.",
   },
 
   {
@@ -60,7 +59,7 @@ const BUILD_FEATURES: Feature[] = [
     visual: "network",
     title: "Transaction Input Management",
     description:
-      "Understand how selected UTXOs contribute to transaction inputs, total input value, and the overall transaction structure.",
+      "Make it easier to understand how selected UTXOs become transaction inputs and contribute to the transaction total.",
   },
 
   {
@@ -68,15 +67,14 @@ const BUILD_FEATURES: Feature[] = [
     visual: "security",
     title: "Fee Awareness",
     description:
-      "Explore how transaction size, selected inputs, and fee rates influence the network fees associated with Bitcoin transactions.",
+      "Help users understand how transaction size and selected inputs can influence Bitcoin network fees.",
   },
-
   {
     icon: <DevicesOutlinedIcon />,
     visual: "mobile",
     title: "Transaction Review",
     description:
-      "Present transaction inputs, payment amounts, estimated fees, and change outputs clearly before users approve a transaction.",
+      "Present selected coins, input amounts, and fee details clearly so users can review a transaction before approval.",
   },
 
   {
@@ -84,7 +82,7 @@ const BUILD_FEATURES: Feature[] = [
     visual: "dapp",
     title: "Coin Control Integration",
     description:
-      "Develop Bitcoin application experiences around UTXO visibility, deliberate coin selection, and transaction-level decision-making.",
+      "Build Bitcoin experiences around UTXO visibility, coin selection, and greater transaction-level control.",
   },
 ];
 
@@ -96,26 +94,26 @@ const BUILD_FEATURES: Feature[] = [
 const TRUST_ITEMS = [
   {
     icon: <GroupsOutlinedIcon />,
-    title: "Designed for",
+    title: "Built for",
     text: "Bitcoin developers",
   },
 
   {
     icon: <CloudQueueOutlinedIcon />,
-    title: "Focused on",
+    title: "Focused",
     text: "UTXO management",
   },
 
   {
     icon: <BoltOutlinedIcon />,
-    title: "Built around",
+    title: "Flexible",
     text: "coin selection",
   },
 
   {
     icon: <HubOutlinedIcon />,
-    title: "Centered on",
-    text: "transaction control",
+    title: "Clear",
+    text: "transaction inputs",
   },
 ];
 
@@ -254,11 +252,11 @@ const VISUALS: Record<VisualType, ReactNode> = {
       </span>
 
       <span className="network-node node-top">
-        ₿
+        Ξ
       </span>
 
       <span className="network-node node-left">
-        U
+        ₿
       </span>
 
       <span className="network-node node-right">
@@ -328,7 +326,7 @@ const VISUALS: Record<VisualType, ReactNode> = {
           </strong>
 
           <small>
-            Transaction overview
+            Ready to review
           </small>
 
         </div>
@@ -360,7 +358,7 @@ const VISUALS: Record<VisualType, ReactNode> = {
           </div>
 
           <div className="screen-button">
-            Review Inputs
+            Ready to review
           </div>
 
         </div>
@@ -529,7 +527,7 @@ function BlockchainVisual() {
         </span>
 
         <small>
-          ● Coin selection
+          ● Review ready
         </small>
 
       </div>
@@ -784,7 +782,7 @@ function BlockchainVisual() {
           </strong>
 
           <small>
-            Review transaction details
+            Ready for review
           </small>
 
         </div>
@@ -840,9 +838,7 @@ export function Build() {
 
 
           <p className="build-description">
-            Build Bitcoin applications with greater control over
-            UTXOs, coin selection, transaction inputs, and fee-aware
-            spending decisions through CoinStep.
+            Build Bitcoin experiences with a focus on UTXO visibility, coin selection, and more informed transaction decisions.
           </p>
 
 
@@ -897,19 +893,17 @@ export function Build() {
         <div className="developer-heading">
 
           <span className="build-eyebrow">
-            ADVANCED COIN CONTROL
+            DEVELOPER TOOLS FOR ADVANCED COIN CONTROL
           </span>
 
 
           <h2>
-            Everything You Need to Build with Coin Control
+            Build with Greater Bitcoin Transaction Control
           </h2>
 
 
           <p>
-            Explore the core concepts behind Bitcoin UTXO management,
-            deliberate coin selection, transaction input control,
-            and fee-aware transaction preparation.
+            Explore development concepts centered on understanding UTXOs, selecting transaction inputs, and reviewing Bitcoin transactions with greater clarity.
           </p>
 
         </div>

@@ -45,6 +45,10 @@ const COLUMNS = [
         label: "About",
         path: "/about",
       },
+      {
+        label: "Donate",
+        path: "/donate",
+      },
     ],
   },
 ];

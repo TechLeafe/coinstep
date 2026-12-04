@@ -18,15 +18,15 @@ import "./About.css";
 const VALUES = [
   {
     title: "User-First",
-    body: "We start with the user's needs. We aim to make Bitcoin UTXO management and transaction decisions simpler, clearer, and easier to understand.",
+    body: "We start with the user's needs. We continuously look for ways to make Web3 experiences simpler, clearer, and safer.",
   },
   {
     title: "Ownership & Accountability",
-    body: "We believe users should have meaningful visibility into how their Bitcoin is used. We build with responsibility, transparency, and attention to detail.",
+    body: "We take responsibility for our decisions and outcomes. We work with determination, care, and consistency to build products users can trust.",
   },
   {
-    title: "Clarity & Transparency",
-    body: "We believe better decisions start with better information. We focus on presenting coin selections, transaction inputs, and fee details clearly.",
+    title: "Open & Collaborative",
+    body: "We believe better products come from sharing knowledge, communicating openly, and working together. We collaborate across product, design, engineering, and blockchain to create better Web3 experiences.",
   },
 ];
 
@@ -312,7 +312,7 @@ function TeamArt() {
       className="team-art"
       viewBox="0 0 560 410"
       role="img"
-      aria-label="Bitcoin coin-control team illustration"
+      aria-label="Web3 builders illustration"
     >
 
       <rect
@@ -1181,11 +1181,14 @@ export function About() {
               <div className="about-intro__content">
 
                 <h2>
-                  A clearer way to take control of your Bitcoin
+                  A simpler, safer way to experience Web3
                 </h2>
 
                 <p>
-                  CoinStep is focused on making Bitcoin transactions easier to understand through Advanced Coin Control. We aim to help users view their UTXOs, make informed coin selections, and gain greater visibility into how their Bitcoin transactions are constructed.
+                  CoinStep is a modern Web3 wallet designed to make
+                  managing digital assets, exploring decentralized
+                  applications (dApps), and navigating multi-chain
+                  experiences simpler, clearer, and more accessible.
                 </p>
 
               </div>
@@ -1242,11 +1245,13 @@ export function About() {
               <div className="about-panel__copy">
 
                 <h2>
-                  Give people greater control over their Bitcoin
+                  Give people the freedom to own their digital assets
                 </h2>
 
                 <p>
-                  We envision a Bitcoin experience where users have a clearer understanding of their individual coins and greater control over how they are used. Our goal is to make UTXO management easier to understand and help people make more informed transaction decisions.
+                  We want to help people confidently participate in the digital economy by
+                  providing a simple and security focused way to manage digital assets, connect with
+                  Web3 applications, and explore new opportunities across blockchain networks.
                 </p>
 
               </div>
@@ -1303,15 +1308,18 @@ export function About() {
               <div className="about-panel__copy">
 
                 <h2>
-                  Make every Bitcoin transaction more intentional
+                  Become your personal Web3 companion
                 </h2>
 
                 <p>
-                  Our mission is to simplify Bitcoin coin management through a clear and intuitive Advanced Coin Control experience.
+                  Our mission is to make everyday Web3 interactions easier through a wallet
+                  experience built around simplicity, security, and clarity.
                 </p>
 
                 <p>
-                  From understanding available UTXOs and selecting transaction inputs to reviewing fees and transaction details, CoinStep aims to make every step easier to understand before users proceed.
+                  From managing digital assets and sending transactions to connecting with
+                  dApps and exploring multi-chain ecosystems, CoinStep is designed to help
+                  users navigate Web3 with confidence.
                 </p>
 
               </div>
@@ -1335,7 +1343,7 @@ export function About() {
           >
 
             <h2>
-              Empowering people through Advanced Coin Control
+              Empowering people through Web3
             </h2>
 
 
@@ -1353,11 +1361,14 @@ export function About() {
                 </h3>
 
                 <p>
-                  CoinStep was created with one goal: to make Bitcoin transaction management more transparent and understandable. We focus on simplifying the way users view their UTXOs, manage available coins, and understand how individual inputs contribute to a transaction.
+                  CoinStep was created with one goal: to make crypto and Web3 interactions
+                  easier to understand, easier to use, with clearer and more security-conscious interactions for everyday users.
                 </p>
 
                 <p>
-                  We combine thoughtful product design and clear transaction information to reduce the complexity of understanding Bitcoin UTXOs, selected inputs, and transaction details.
+                  We combine thoughtful product design, intuitive experiences, and
+                  security-focused technology to reduce the complexity of interacting with
+                  blockchain networks and digital assets.
                 </p>
 
               </div>
@@ -1424,11 +1435,13 @@ export function About() {
                 </h3>
 
                 <p>
-                  Transparency and informed decision-making are central to the CoinStep experience.
+                  Security and transparency are at the heart of the CoinStep experience.
                 </p>
 
                 <p>
-                  We believe users should have a clear view of their selected coins, transaction inputs, and relevant fee information before confirming a transaction.
+                  We help users make informed decisions through clear information, deliberate
+                  transaction confirmation flows, and security-first product design. Our goal
+                  is to make every interaction easier to understand before users take action.
                 </p>
 
               </div>
@@ -1447,15 +1460,19 @@ export function About() {
               <div className="journey-copy">
 
                 <h3>
-                  Building a more controlled Bitcoin experience
+                  Building for the future of Web3
                 </h3>
 
                 <p>
-                  Bitcoin transactions involve more than sending an amount from one wallet to another. Understanding UTXOs and transaction inputs can give users greater visibility into how their coins are used.
+                  Web3 is constantly evolving, and so are the ways people interact with
+                  digital assets.
                 </p>
 
                 <p>
-                  CoinStep is focused on making these concepts easier to understand through an experience centered on Advanced Coin Control.
+                  CoinStep is building a flexible wallet experience across blockchain
+                  networks, digital assets, decentralized applications, mobile, and web.
+                  We are focused on creating a flexible foundation that can grow with the
+                  Web3 ecosystem and its users.
                 </p>
 
               </div>
@@ -1557,15 +1574,18 @@ export function About() {
             <div className="team-copy">
 
               <h2>
-                We're a team focused on building better Bitcoin experiences
+                We're a team of Web3 builders and creators
               </h2>
 
               <p>
-                Our team brings together product thinking, frontend development, blockchain engineering, and thoughtful design to simplify complex Bitcoin transaction concepts.
+                We bring together product thinking, frontend development, blockchain
+                engineering, security awareness, and creative problem-solving to make
+                complex Web3 interactions feel simple.
               </p>
 
               <p>
-                Together, we're building CoinStep around Advanced Coin Control, helping users better understand their UTXOs and make more informed decisions about their Bitcoin transactions.
+                Together, we are building CoinStep to help more people confidently discover,
+                understand, and participate in the decentralized web.
               </p>
 
             </div>
