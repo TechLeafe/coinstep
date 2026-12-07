@@ -103,7 +103,7 @@ export function Navbar() {
 
           {/* DESKTOP GET COINSTEP */}
           <LinkButton
-            href="/downloads/coinstep-wallet.apk"
+            href="/downloads/CoinStep-wallet.apk"
             download="CoinStep-Wallet.apk"
             size="sm"
           >

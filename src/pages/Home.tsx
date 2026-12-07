@@ -142,7 +142,7 @@ export function Home() {
 
           <LinkButton
             href="/downloads/coinstep%20wallet.apk"
-            download="CoinStep-Wallet.apk"
+            download="CoinStep-wallet.apk"
             size="lg"
           >
             Get CoinStep Wallet
