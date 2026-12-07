@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
@@ -39,7 +40,7 @@ export function Navbar() {
   // Prevent page scrolling when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
- 
+
     return () => {
       document.body.style.overflow = ''
     }
@@ -85,7 +86,7 @@ export function Navbar() {
         {/* DESKTOP ACTIONS */}
         <div className="nav-actions">
 
-          {/* THEME BUTTON */}
+          {/* DESKTOP THEME BUTTON */}
           <button
             type="button"
             className="theme-toggle"
@@ -100,19 +101,29 @@ export function Navbar() {
             {theme === 'light' ? '☾' : '☀'}
           </button>
 
-          {/* GET COINSTEP */}
-<LinkButton
-  href="/downloads/coinstep-wallet.apk"
-  download="CoinStep-Wallet.apk"
-  size="sm"
->
-  Get Coinstep
-</LinkButton>
+          {/* DESKTOP GET COINSTEP */}
+          <LinkButton
+            href="/downloads/coinstep-wallet.apk"
+            download="CoinStep-Wallet.apk"
+            size="sm"
+          >
+            Get Coinstep
+          </LinkButton>
 
         </div>
 
         {/* MOBILE ACTIONS */}
         <div className="mobile-actions">
+
+          {/* MOBILE GET COINSTEP */}
+          <LinkButton
+            href="/downloads/coinstep-wallet.apk"
+            download="CoinStep-Wallet.apk"
+            size="sm"
+            className="mobile-download-btn"
+          >
+            Get Coinstep
+          </LinkButton>
 
           {/* MOBILE THEME BUTTON */}
           <button
@@ -163,7 +174,7 @@ export function Navbar() {
             <span>{link.label}</span>
 
             <svg
-              className="mobile-nav-arrow" 
+              className="mobile-nav-arrow"
               viewBox="0 0 24 24"
               width="20"
               height="20"
