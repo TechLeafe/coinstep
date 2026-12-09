@@ -141,7 +141,7 @@ export function Home() {
           </div>
 
           <LinkButton
-            href="/downloads/coinstep%20wallet.apk"
+            href="/downloads/CoinStep-Wallet.apk"
             download="CoinStep-wallet.apk"
             size="lg"
           >
