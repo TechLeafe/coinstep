@@ -5,50 +5,25 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      {
-        label: "Platform",
-        path: "/platform",
-      },
-      {
-        label: "Features",
-        path: "/features",
-      },
-      {
-        label: "Build",
-        path: "/build",
-      },
+      { label: "Platform", path: "/platform" },
+      { label: "Features", path: "/features" },
+      { label: "Build", path: "/build" },
     ],
   },
-
   {
     title: "Resources",
     links: [
-      {
-        label: "Developer",
-        path: "/developer",
-      },
-      // {
-      //   label: "Support",
-      //   path: "/support",
-      // },
-      {
-        label: "FAQ",
-        path: "/faq",
-      },
+      { label: "Developer", path: "/developer" },
+      { label: "FAQ", path: "/faq" },
     ],
   },
-
   {
     title: "Company",
     links: [
-      {
-        label: "About",
-        path: "/about",
-      },
-      {
-        label: "Donate",
-        path: "/donate",
-      },
+      { label: "About", path: "/about" },
+      { label: "Donate", path: "/donate" },
+      { label: "Privacy Policy", path: "/privacy-policy" },
+      { label: "Terms & Conditions", path: "/terms-and-conditions" },
     ],
   },
 ];
@@ -57,20 +32,10 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-container">
-
-        {/* =========================
-            TOP FOOTER
-        ========================== */}
-
+        {/* TOP FOOTER */}
         <div className="footer-grid">
-
-          {/* BRAND */}
           <div className="footer-brand-section">
-
-            <Link
-              to="/"
-              className="footer-brand"
-            >
+            <Link to="/" className="footer-brand">
               CoinStep
             </Link>
 
@@ -79,15 +44,10 @@ export function Footer() {
               exploring blockchain applications, and staying in control
               of your crypto experience.
             </p>
-
           </div>
 
-          {/* COLUMNS */}
           {COLUMNS.map((column) => (
-            <div
-              className="footer-column"
-              key={column.title}
-            >
+            <div className="footer-column" key={column.title}>
               <span className="footer-column-title">
                 {column.title}
               </span>
@@ -95,7 +55,7 @@ export function Footer() {
               <div className="footer-links">
                 {column.links.map((link) => (
                   <Link
-                    key={link.label}
+                    key={link.path}
                     to={link.path}
                     className="footer-link"
                   >
@@ -105,25 +65,17 @@ export function Footer() {
               </div>
             </div>
           ))}
-
         </div>
 
         {/* DIVIDER */}
         <div className="footer-divider" />
 
-        {/* =========================
-            BOTTOM FOOTER
-        ========================== */}
-
+        {/* BOTTOM FOOTER */}
         <div className="footer-bottom">
-
           <span className="footer-copyright">
-            © {new Date().getFullYear()} CoinStep.
-            All rights reserved.
+            © {new Date().getFullYear()} CoinStep. All rights reserved.
           </span>
-
         </div>
-
       </div>
     </footer>
   );

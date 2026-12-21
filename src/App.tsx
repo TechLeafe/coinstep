@@ -12,9 +12,6 @@ import { Footer } from "./components/Footer";
 
 import Chatbot from "./components/chatbot/chatbot";
 
-// Home page disabled
-// import { Home } from "./pages/Home";
-
 import { Features } from "./pages/Features";
 import { Build } from "./pages/Build";
 import Developer from "./pages/Developer";
@@ -24,11 +21,13 @@ import { Faq } from "./pages/Faq";
 import { Platform } from "./pages/Platform";
 import { Donate } from "./pages/Donate";
 
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsConditions from "./pages/TermsConditions";
+
 export default function App() {
   const location = useLocation();
 
-  const isAboutPage =
-    location.pathname === "/about";
+  const isAboutPage = location.pathname === "/about";
 
   // Scroll to top whenever route changes
   useEffect(() => {
@@ -40,64 +39,47 @@ export default function App() {
   }, [location.pathname]);
 
   return (
-    <>
+    <div className="app-layout">
       <Navbar />
 
-      <main>
+      <main className="app-main">
         <Routes>
           {/* PLATFORM */}
-          <Route
-            path="/"
-            element={<Platform />}
-          />
-
-          <Route
-            path="/platform"
-            element={<Platform />}
-          />
+          <Route path="/" element={<Platform />} />
+          <Route path="/platform" element={<Platform />} />
 
           {/* FEATURES */}
-          <Route
-            path="/features"
-            element={<Features />}
-          />
+          <Route path="/features" element={<Features />} />
 
           {/* BUILD */}
-          <Route
-            path="/build"
-            element={<Build />}
-          />
+          <Route path="/build" element={<Build />} />
 
           {/* DEVELOPER */}
-          <Route
-            path="/developer"
-            element={<Developer />}
-          />
+          <Route path="/developer" element={<Developer />} />
 
           {/* API DOCUMENTATION */}
-          <Route
-            path="/api-docs"
-            element={<ApiDocumentation />}
-          />
+          <Route path="/api-docs" element={<ApiDocumentation />} />
 
           {/* FAQ */}
-          <Route
-            path="/faq"
-            element={<Faq />}
-          />
+          <Route path="/faq" element={<Faq />} />
 
           {/* ABOUT */}
-          <Route
-            path="/about"
-            element={<About />}
-          />
+          <Route path="/about" element={<About />} />
 
           {/* DONATE */}
-          <Route
-            path="/donate"
-            element={<Donate />}
-          />
+          <Route path="/donate" element={<Donate />} />
 
+          {/* PRIVACY POLICY */}
+<Route
+  path="/privacy-policy"
+  element={<PrivacyPolicy />}
+/>
+
+{/* TERMS & CONDITIONS */}
+<Route
+  path="/terms-and-conditions"
+  element={<TermsConditions />}
+/>
         </Routes>
       </main>
 
@@ -105,6 +87,6 @@ export default function App() {
       {!isAboutPage && <Footer />}
 
       <Chatbot />
-    </>
+    </div>
   );
 }
